@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your Cart - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body id="cart-page">
+    <header class="main-header">
+        <div class="header-logo"><a href="index.html">Vyapaar</a></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="user-actions"></div> 
+    </header>
+    <nav class="category-nav">
+        <ul>
+            <li><a href="categories.html?name=All Products">Shop All Categories</a></li>
+            <li><a href="categories.html?name=Handicrafts">Handicrafts</a></li>
+            <li><a href="categories.html?name=Farm Produce">Farm Produce</a></li>
+            <li><a href="categories.html?name=Artisan Foods">Artisan Foods</a></li>
+        </ul>
+    </nav>
+    <main class="cart-page">
+        <h1>Your Shopping Cart</h1>
+        <div class="cart-layout">
+            </div>
+    </main>
+    <footer class="main-footer"><p>&copy; 2025 Vyapaar. Connecting communities, one product at a time.</p></footer>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app", // <-- CORRECTED
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

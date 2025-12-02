@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body id="dashboard-page">
+    <header class="main-header">
+        <div class="brand"><h1><a href="index.html" style="text-decoration: none; color: #2a72d4;">Vyapaar</a></h1></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button type="submit"><i class="fa fa-search"></i></button></form>
+        <nav class="user-actions"></nav> 
+    </header>
+    <nav class="category-nav">
+        <ul>
+            <li><a href="categories.html?name=All Products">Shop All Categories</a></li>
+            <li><a href="categories.html?name=Handicrafts">Handicrafts</a></li>
+            <li><a href="categories.html?name=Farm Produce">Farm Produce</a></li>
+            <li><a href="categories.html?name=Artisan Foods">Artisan Foods</a></li>
+        </ul>
+    </nav>
+    <main class="dashboard-main">
+        <section class="welcome-banner"><h2>Welcome back, <span id="dashboard-username">user</span>!</h2><p>Discover the heart of your community below.</p></section>
+        <section class="product-section">
+            <h3>Explore Local Tastes & Talents</h3>
+            <div class="product-grid" id="customer-product-grid">
+                </div>
+        </section>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app", // <-- CORRECTED
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

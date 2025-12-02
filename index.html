@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyapaar - Discover Local Products</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body id="home-page">
+    <header class="main-header">
+        <div class="header-logo"><a href="index.html">Vyapaar</a></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="user-actions"></div> <!-- Populated by JS -->
+    </header>
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Discover the Heart of Your Community.</h1>
+            <p>Vyapaar is your direct link to the best local products, foods, and crafts, all in one place.</p>
+            <div class="role-selection">
+                <div class="customer-actions">
+                    <h3>For Customers</h3>
+                    <a href="login.html" class="btn btn-secondary">Login as Customer</a>
+                    <p>or <a href="register.html">Register Here</a></p>
+                </div>
+                <div class="seller-actions">
+                    <h3>For Sellers</h3>
+                    <a href="login-seller.html" class="btn btn-secondary">Login as Seller</a>
+                    <p>or <a href="register-seller.html">Register Here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="feature-gallery">
+        <h2>Explore Local Tastes & Talents</h2>
+    </section>
+    <footer class="main-footer"><p>&copy; 2025 Vyapaar. Connecting communities, one product at a time.</p></footer>
+    <!-- Firebase SDK Scripts (Compatibility Version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

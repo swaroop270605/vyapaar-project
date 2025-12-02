@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Vyapaar Admin</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* ... your CSS ... */
+        /* All your styles from before are correct */
+        body { background-color: #e9ecef; }
+        .admin-main { max-width: 1400px; margin: 30px auto; padding: 0 30px; }
+        .admin-section { background: #fff; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .admin-main h1 { margin-bottom: 20px; color: #343a40; font-size: 2.5rem; text-align: center;}
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #007bff; font-weight: 600; }
+        
+        .accordion-item { border-bottom: 1px solid #dee2e6; }
+        .accordion-button {
+            background-color: #f8f9fa; color: #495057; cursor: pointer;
+            padding: 18px 20px; width: 100%; border: none; text-align: left;
+            outline: none; font-size: 1.1rem; font-weight: 600;
+        }
+        .accordion-button .fa-chevron-down, .accordion-button .fa-chevron-up {
+            float: right; font-size: 0.9em; margin-top: 5px; color: #6c757d;
+        }
+        .accordion-panel { padding: 0 15px 15px 15px; background-color: white; display: none; }
+        .accordion-panel.active { display: block; }
+        
+        .product-list { list-style: none; padding-left: 0; margin-top: 15px; }
+        .product-list-item { display: flex; align-items: center; padding: 12px 5px; border-bottom: 1px dashed #eee; }
+        .product-list-item img { width: 45px; height: 45px; border-radius: 4px; margin-right: 15px; object-fit: cover; }
+        .product-list-item-details { flex-grow: 1; }
+        .product-list-item-details span.product-name { font-weight: 600; font-size: 1rem; color: #333; }
+        .product-list-item-price { font-weight: 600; font-size: 1rem; min-width: 100px; text-align: right; }
+        .loading-text { padding: 20px; text-align: center; color: #888; }
+    </style>
+</head>
+<body id="admin-page">
+    <header class="main-header">
+        <div class="header-logo"><a href="admin_dashboard.html" style="color: #dc3545;">Vyapaar [Admin]</a></div>
+        <nav class="user-actions"> </nav>
+    </header>
+
+    <main class="admin-main">
+        <h1><i class="fas fa-boxes"></i> All Products by Seller</h1>
+        <a href="admin_dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+        <div class="admin-section">
+            <div id="seller-product-accordion">
+                <p class="loading-text">Loading sellers and products...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    
+    <script src="static/script.js"></script>
+</body>
+</html>

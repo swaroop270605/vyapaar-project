@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Sales Report - Vyapaar Admin</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body { background-color: #e9ecef; font-family: sans-serif; }
+        .admin-main { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .report-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        .main-header { background: #007bff; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header-logo a { color: white; text-decoration: none; font-size: 1.5rem; font-weight: 700; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; border-bottom: 1px solid #dee2e6; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        .total-revenue { color: #007bff; font-weight: bold; font-size: 1.1rem; }
+        
+        .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body id="admin-sales-page">
+
+    <header class="main-header">
+        <div class="header-logo"><a href="admin_dashboard.html">Vyapaar [Admin]</a></div>
+        <nav class="user-actions"><span style="color:white;">Report View</span></nav>
+    </header>
+
+    <main class="admin-main">
+    <h1><i class="fas fa-chart-pie"></i> Sales Analytics</h1>
+    <a href="admin_dashboard.html" class="back-link">&larr; Back to Dashboard</a>
+
+    <!-- 1. Seller totals -->
+    <div class="report-card">
+        <h2 style="margin-bottom:10px; font-size:1.4rem;">Sales by Seller (Overall)</h2>
+        <p style="color: #666; margin-bottom: 15px;">Calculated from all completed orders.</p>
+        <table id="sales-report-table">
+            <thead>
+                <tr>
+                    <th>Seller Email</th>
+                    <th>Total Items Sold</th>
+                    <th>Total Revenue (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="3">Loading data.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2. Revenue timeline for all sellers -->
+    <div class="report-card" style="margin-top:25px;">
+        <h2 style="margin-bottom:10px; font-size:1.4rem;">Revenue Timeline (All Sellers)</h2>
+        <p style="color:#666; margin-bottom:10px;">Total revenue per day across all sellers.</p>
+        <canvas id="adminSalesChart" height="120"></canvas>
+    </div>
+
+    <!-- 3. Seller + date breakdown -->
+    <div class="report-card" style="margin-top:25px;">
+        <h2 style="margin-bottom:10px; font-size:1.4rem;">Seller Revenue by Date</h2>
+        <table id="sales-by-date-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Seller Email</th>
+                    <th>Items Sold</th>
+                    <th>Revenue (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="4">Loading data.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+    authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+    projectId: "vyapaar-final-bc00c",
+    storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+    messagingSenderId: "498192384709",
+    appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+  };
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const storage = firebase.storage();
+</script>
+<script src="static/script.js"></script>
+</body>
+</html>

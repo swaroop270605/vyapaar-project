@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Orders - Vyapaar Admin</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body { background-color: #e9ecef; }
+        .admin-main { max-width: 1400px; margin: 30px auto; padding: 0 30px; }
+        .admin-section { background: #fff; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .admin-section h3 { border-bottom: 1px solid #dee2e6; padding-bottom: 15px; margin-bottom: 20px; font-size: 1.6rem; color: #343a40;}
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9rem; }
+        .admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #dee2e6; vertical-align: middle;}
+        .admin-table th { background-color: #f8f9fa; font-weight: 600; color: #495057;}
+        .admin-table tbody tr:hover { background-color: #f1f3f5; }
+        .admin-table .product-list-item { font-size: 0.85rem; display: block; margin-bottom: 3px;}
+        .admin-main h1 { margin-bottom: 20px; color: #343a40; font-size: 2.5rem; text-align: center;}
+        .loading-text td { color: #888; font-style: italic; text-align: center;}
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #007bff; font-weight: 600; }
+    </style>
+</head>
+<body id="admin-page">
+    <header class="main-header">
+        <div class="header-logo"><a href="admin_dashboard.html" style="color: #dc3545;">Vyapaar [Admin]</a></div>
+        <nav class="user-actions"> </nav>
+    </header>
+
+    <main class="admin-main">
+        <h1><i class="fas fa-shopping-bag"></i> Recent Purchase History (Last 20)</h1>
+        <a href="admin_dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+        <div class="admin-section">
+            <table class="admin-table" id="orders-table">
+                <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>Customer Name</th>
+        <th>Customer Email</th>
+        <th>Items</th>
+        <th>Total (₹)</th>
+        <th>Date</th>
+    </tr>
+</thead>
+    
+                <tbody>
+                    <tr class="loading-text"><td colspan="6">Loading orders...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

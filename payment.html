@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Checkout - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Design as previously established */
+        .checkout-main { max-width: 900px; margin: 40px auto; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .checkout-main h2 { text-align: center; margin-bottom: 30px; color: #333; }
+        .checkout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .shipping-form h3, .order-summary h3 { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 1.4rem; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #555; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; margin-bottom: 18px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1rem;}
+        #cart-items-review { max-height: 250px; overflow-y: auto; border: 1px solid #eee; padding: 15px; margin-bottom: 20px; border-radius: 4px; background-color: #f8f9fa; }
+        .review-item { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 8px 0; border-bottom: 1px dashed #eee; }
+        .review-item:last-child { border-bottom: none; }
+        #summary-totals { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; }
+        #summary-totals .review-item { border-bottom: none; font-weight: 500;} 
+        .summary-total { font-size: 1.6rem; font-weight: bold; display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 2px solid #333;}
+        .place-order-btn { background-color: #28a745; color: white; padding: 15px; border: none; border-radius: 5px; width: 100%; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.2s; }
+        .place-order-btn:hover { background-color: #218838; }
+        .place-order-btn:disabled { background-color: #aaa; cursor: not-allowed; }
+        /* Bill Styles (Modal for confirmation) */
+        #bill-modal { display: none; position: fixed; z-index: 1002; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+        /* NOTE: target #bill-content (id) so styles apply */
+        #bill-content { background-color: #fefefe; margin: 6% auto; padding: 30px; border: 1px solid #888; width: 90%; max-width: 640px; border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative;}
+        #bill-content h2 { text-align: center; margin-bottom: 25px; color: #007bff; }
+        #bill-details { font-size: 1rem; line-height: 1.7; color: #333;}
+        #bill-details p { margin-bottom: 12px; }
+        #bill-items table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        #bill-items th, #bill-items td { border: 1px solid #ddd; padding: 10px; text-align: left;}
+        #bill-items th { background-color: #f2f2f2;}
+        #bill-items td:last-child { text-align: right;}
+        #bill-total { text-align: right; font-size: 1.2rem; font-weight: bold; margin-top: 20px; padding-top: 15px; border-top: 1px solid #ccc;}
+        .close-bill { position: absolute; top: 10px; right: 20px; color: #aaa; font-size: 30px; font-weight: bold; cursor: pointer; }
+        .close-bill:hover { color: #555;}
+        /* small responsive tweaks */
+        @media (max-width:480px) {
+            #bill-content { padding: 18px; }
+            .checkout-grid { gap: 20px; }
+        }
+    </style>
+</head>
+<body id="payment-page">
+    <header class="main-header">
+        <div class="header-logo"><a href="index.html">Vyapaar</a></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="user-actions"></div>
+    </header>
+    
+    <nav class="category-nav">
+        <ul><li><a href="categories.html">Shop All Categories</a></li></ul>
+    </nav>
+
+    <main class="checkout-main">
+        <h2>Final Checkout</h2>
+        <div class="checkout-grid">
+            <div class="shipping-form">
+                <h3>1. Shipping Information</h3>
+                <form id="shipping-form">
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required autocomplete="name">
+                    </div>
+                    <div class="input-group">
+                        <label for="address1">Address Line 1</label>
+                        <input type="text" id="address1" required autocomplete="address-line1">
+                    </div>
+                    <div class="input-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required autocomplete="address-level2">
+                    </div>
+                    <div class="input-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" required autocomplete="postal-code">
+                    </div>
+                    <div class="input-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="COD" selected>Cash on Delivery (COD)</option>
+                            <option value="UPI" disabled>UPI / Net Banking (Coming Soon)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="order-summary">
+                <h3>2. Order Summary</h3>
+                <div id="cart-items-review">
+                    <p>Loading cart...</p>
+                </div>
+                <div id="summary-totals">
+                    <div class="review-item"><span>Subtotal:</span><span id="subtotal-review">₹0.00</span></div>
+                    <div class="review-item"><span>Shipping:</span><span id="shipping-review">₹0.00</span></div>
+                    <div class="summary-total"><span>Total:</span><span id="grand-total-review">₹0.00</span></div>
+                </div>
+                <button id="place-order-btn" class="place-order-btn">Place Order</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- BILL MODAL - ensure the content div uses id="bill-content" so CSS applies -->
+    <div id="bill-modal" class="bill-modal">
+      <div id="bill-content">
+        <span class="close-bill">&times;</span>
+
+        <p>Thank you for your order!</p>
+
+        <p>Order ID: <span id="bill-order-id"></span></p>
+        <p>Date: <span id="bill-date"></span></p>
+        <p>Shipping To: <span id="bill-shipping-to"></span></p>
+        <p>Payment Method: <span id="bill-payment-method"></span></p>
+
+        <h3 style="margin-top:10px;">Items Purchased:</h3>
+
+        <div id="bill-items">
+          <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+            <thead>
+              <tr>
+                <th style="text-align:left">Item</th>
+                <th style="text-align:center">Qty</th>
+                <th style="text-align:right">Price</th>
+                <th style="text-align:right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="bill-items-body"></tbody>
+          </table>
+        </div>
+
+        <div style="text-align:right; margin-top:12px;">
+          <div>Subtotal: <span id="bill-subtotal"></span></div>
+          <div>Shipping: <span id="bill-shipping"></span></div>
+          <div><strong>Total: <span id="bill-grand-total"></span></strong></div>
+        </div>
+
+        <button id="download-invoice-btn" class="btn-main" style="margin-top:12px;">
+          Download Invoice
+        </button>
+
+      </div>
+    </div>
+
+    <footer class="main-footer"><p>&copy; 2025 Vyapaar.</p></footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="static/script.js"></script>
+</body>
+</html>

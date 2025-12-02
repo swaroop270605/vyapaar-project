@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register as a Seller - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .form-container { background-color: white; padding: 25px 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); width: 320px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #e63946; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        p { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form id="register-seller-form">
+            <h2>Create Your Seller Account</h2>
+            <input type="email" id="registerEmail" placeholder="Enter your business email" required>
+            <input type="password" id="registerPassword" placeholder="Create a strong password" required>
+            <button type="submit">Register as Seller</button>
+        </form>
+        <p>Already a seller? <a href="login-seller.html">Login here</a></p>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+       storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Using your existing styling conventions */
+        .history-main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .history-main h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .order-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .order-header h4 { margin: 0; }
+        .order-total { font-size: 1.2rem; font-weight: bold; color: #28a745; }
+        .order-body { padding: 20px; }
+        .order-body h5 {
+            font-size: 1rem;
+            color: #333;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .order-body p { word-wrap: break-word; line-height: 1.6; }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+    </style>
+</head>
+<body id="history-page">
+
+    <header class="main-header">
+        <div class="header-logo"><a href="index.html">Vyapaar</a></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button type="submit"><i class="fas fa-search"></i></button></form>
+        <div class="user-actions">
+            <!-- Nav links load here (History, Cart, Logout) -->
+        </div>
+    </header>
+    <nav class="category-nav">
+        <ul><li><a href="categories.html">Shop All Categories</a></li></ul>
+    </nav>
+
+    <main class="history-main">
+        <h1><i class="fas fa-receipt"></i> Your Order History</h1>
+        <div id="order-history-container">
+            <p>Loading your order history...</p>
+        </div>
+    </main>
+
+    <footer class="main-footer"><p>&copy; 2025 Vyapaar.</p></footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="static/script.js"></script>
+</body>
+</html>

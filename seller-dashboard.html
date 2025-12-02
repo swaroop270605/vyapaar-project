@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - Vyapaar</title>
+    
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Basic styles to match your admin panel */
+        body { background-color: #e9ecef; font-family: Arial, sans-serif; }
+        .main-header { background: #343a40; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .main-header .header-logo a { color: #dc3545; text-decoration: none; font-size: 1.5rem; font-weight: 700; }
+        .user-actions { color: white; }
+        .user-actions span { margin-right: 15px; }
+        .user-actions a { color: white; text-decoration: none; }
+        
+        .main-content { max-width: 1400px; margin: 30px auto; padding: 0 30px; }
+        .main-content h1 { margin-bottom: 20px; color: #343a40; }
+
+        .btn-main {
+            background-color: #007bff; color: white; padding: 10px 15px;
+            border-radius: 5px; text-decoration: none; font-weight: 600;
+            border: none; cursor: pointer; font-size: 1rem;
+            margin-bottom: 20px; display: inline-block;
+        }
+        
+        /* Card styles for chart and table */
+        .dashboard-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Product Table styles */
+        .product-table { width: 100%; border-collapse: collapse; }
+        .product-table th, .product-table td { padding: 12px 15px; border-bottom: 1px solid #dee2e6; text-align: left; }
+        .product-table th { background-color: #f8f9fa; }
+        .product-list-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .btn-delete { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+
+        /* Modal styles (from your script) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
+        .modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px 30px; border-radius: 8px; width: 80%; max-width: 500px; }
+        .close-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        
+        /* Form styles */
+        .modal-form input, .modal-form select, .modal-form textarea {
+            width: 100%; padding: 10px; margin-bottom: 15px;
+            border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;
+        }
+        .modal-form button { width: 100%; background: #28a745; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+    </style>
+</head>
+
+<body id="seller-dashboard-page">
+
+    <header class="main-header">
+        <div class="header-logo"><a href="index.html">Vyapaar</a></div>
+        <nav class="user-actions">
+            <span>Loading...</span>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1>Seller Dashboard</h1>
+        
+        <button id="add-product-btn" class="btn-main"><i class="fas fa-plus"></i> Add New Product</button>
+
+        <div class="dashboard-card">
+            <h2>Your Product Stats</h2>
+            <canvas id="myProductChart" style="max-height: 400px;"></canvas>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>My Products</h2>
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="seller-product-list-body">
+                    <tr><td colspan="6">Loading your products...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add a New Product</h2>
+            <form id="add-product-form" class="modal-form">
+                <input type="text" id="product-name" placeholder="Product Name" required>
+                <input type="number" id="product-price" placeholder="Price (e.g., 299.99)" step="0.01" required>
+                <input type="number" id="product-stock" placeholder="Stock Quantity" step="1" required>
+                <select id="product-category" required>
+                    <option value="">Select Category</option>
+                    <option value="Artisan Foods">Artisan Foods</option>
+                    <option value="Farm Produce">Farm Produce</option>
+                    <option value="Handicrafts">Handicrafts</option>
+                </select>
+                <textarea id="product-description" placeholder="Product Description" rows="4"></textarea>
+                <label for="product-image">Product Image (required)</label>
+                <input type="file" id="product-image" accept="image/*" required>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    
+    <script src="static/script.js"></script>
+</body>
+</html>

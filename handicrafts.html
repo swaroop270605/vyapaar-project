@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Handicrafts - Vyapaar</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style> .filter-container { margin-bottom: 2rem; text-align: right; } </style>
+</head>
+<body id="handicrafts-page">
+    <header class="main-header">
+        <div class="brand"><h1><a href="index.html" style="text-decoration: none; color: #2a72d4;">Vyapaar</a></h1></div>
+        <form class="search-bar"><input type="search" placeholder="Search..."><button><i class="fa fa-search"></i></button></form>
+        <nav class="header-nav"></nav> </header>
+    <main class="dashboard-main">
+        <section class="product-section">
+            <h3 style="text-align: left;">Shop for Handicrafts</h3>
+            <div class="filter-container"><label for="price-filter">Sort by:</label><select id="price-filter"><option value="default">Default</option><option value="price-low-high">Price: Low to High</option><option value="price-high-low">Price: High to Low</option></select></div>
+            <div class="product-grid" id="category-product-grid"></div>
+        </section>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    <script src="static/script.js"></script>
+</body>
+</html>

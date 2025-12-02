@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Vyapaar</title>
+    
+    <link rel="stylesheet" href="static/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* This styles the layout of THIS page to match your "old design" */
+        body {
+            background-color: #f4f4f4; /* Light background */
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* This is the container your script.js fills.
+         The script injects a div with class="product-card" into this.
+         Your "style.css" will then apply the design.
+         The inline styles in script.js (line 968) will
+         handle the rest, like the large image.
+        */
+        #product-detail-container {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .loading-text {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+        /* Styles for BOTH recommendation sections */
+        .recommendations-section {
+            margin-top: 30px;
+        }
+
+        .recommendations-section h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        /* This is the grid for the recommended product cards.
+          It uses the .product-card style from your main style.css
+        */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body id="product-detail-page">
+
+    <header class="main-header">
+        <div class="header-logo"><a href="dashboard.html">Vyapaar</a></div>
+        
+        <form class="search-bar">
+            <input type="search" placeholder="Search products...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        
+        <nav class="user-actions">
+            <span>Loading...</span>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <div id="product-detail-container">
+            <p class="loading-text">Loading product details...</p>
+        </div>
+
+
+        <div class="recommendations-section">
+            <h2>Frequently Bought Together</h2>
+            <div class="product-grid" id="recommendations-grid">
+                <p class="loading-text">Loading recommendations...</p>
+            </div>
+        </div>
+
+
+        <div class="recommendations-section">
+            <h2>Related Products</h2>
+            <div class="product-grid" id="related-products-grid">
+                <p class="loading-text">Loading related products...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPM17pb3zihf_Z_YByMhzMqJgrUZyq0Ek",
+        authDomain: "vyapaar-final-bc00c.firebaseapp.com",
+        projectId: "vyapaar-final-bc00c",
+        storageBucket: "vyapaar-final-bc00c.firebasestorage.app",
+        messagingSenderId: "498192384709",
+        appId: "1:498192384709:web:1c1db101fe243a9ae7a6ac"
+      };
+      const app = firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+    
+    <script src="static/script.js"></script>
+
+</body>
+</html>
